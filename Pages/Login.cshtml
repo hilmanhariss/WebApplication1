@@ -1,0 +1,49 @@
+﻿@page
+@model WebApplication1.Pages.LoginModel
+@{
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-sm-12 col-md-12 col-lg-4">
+            <h1 class="mb-3">Login</h1>
+
+            <form method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="LModel.Email">Email Address</label>
+                    <input type="text" asp-for="LModel.Email" class="form-control" />
+                    <span asp-validation-for="LModel.Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="LModel.Password">Password</label>
+                    <input type="password" asp-for="LModel.Password" class="form-control" />
+                    <span asp-validation-for="LModel.Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" asp-for="LModel.RememberMe" class="form-check-input" />
+                    <label class="form-check-label" asp-for="LModel.RememberMe">Remember Me</label>
+                </div>
+
+                <input type="hidden" id="g-recaptcha-response" name="gRecaptchaResponse" />
+
+                <div class="mb-3 d-flex align-items-center">
+                    <button type="submit" class="btn btn-primary me-3">Login</button>
+                    <a asp-page="/ForgotPassword" class="btn btn-link">Forgot password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.google.com/recaptcha/api.js?render=6Ldpsl0sAAAAAOGoa1rB_0muhBd8d0jOMFqDiqhg"></script>
+<script>
+    grecaptcha.ready(function () {
+        grecaptcha.execute('6Ldpsl0sAAAAAOGoa1rB_0muhBd8d0jOMFqDiqhg', { action: 'login' }).then(function (token) {
+            document.getElementById("g-recaptcha-response").value = token;
+        });
+    });
+</script>

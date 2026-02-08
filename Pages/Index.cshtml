@@ -1,0 +1,86 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Welcome, @Model.CurrentUser?.FirstName!</h1>
+    <p>Here is your secure profile information.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Member Profile</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Full Name:</div>
+                    <div class="col-sm-8">@Model.CurrentUser?.FirstName @Model.CurrentUser?.LastName</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Email:</div>
+                    <div class="col-sm-8">@Model.CurrentUser?.Email</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Gender:</div>
+                    <div class="col-sm-8">
+                        @if (Model.CurrentUser?.Gender == "M")
+                        {
+                            <span>Male</span>
+                        }
+                        else
+                        {
+
+                            <span>Female</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Date of Birth:</div>
+                    <div class="col-sm-8">@Model.CurrentUser?.DateOfBirth.ToString("dd MMM yyyy")</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold text-danger">NRIC (Decrypted):</div>
+                    <div class="col-sm-8 text-danger fw-bold">@Model.DecryptedNRIC</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Resume:</div>
+                    <div class="col-sm-8">
+                        @if (!string.IsNullOrEmpty(Model.CurrentUser?.ResumePath))
+                        {
+                            <a href="~/resumes/@Model.CurrentUser.ResumePath" target="_blank" class="btn btn-sm btn-outline-secondary">
+                                Download Resume
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No resume uploaded</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Who Am I:</div>
+                    <div class="col-sm-8">
+                        @Model.CurrentUser?.WhoAmI
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a asp-page="/AccountSettings" class="btn btn-primary px-4 shadow-sm">
+                Manage Account Settings
+            </a>
+        </div>
+
+    </div>
+</div>

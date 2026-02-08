@@ -1,0 +1,24 @@
+@model List<WebApplication1.Model.UserSession>
+<table class="table table-sm">
+ <thead>
+ <tr>
+ <th>IP</th>
+ <th>Agent</th>
+ <th>Created</th>
+ <th>Last Seen</th>
+ <th>Revoked</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var s in Model)
+ {
+ <tr>
+ <td>@s.IpAddress</td>
+ <td>@s.UserAgent</td>
+ <td>@s.CreatedAt</td>
+ <td>@s.LastSeenAt</td>
+ <td>@(s.IsRevoked ? "Yes" : "No")</td>
+ </tr>
+ }
+ </tbody>
+</table>

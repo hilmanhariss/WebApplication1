@@ -1,0 +1,24 @@
+﻿@page
+@model WebApplication1.Pages.LoginTwoStepModel
+@{
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h3>Two-Factor Authentication</h3>
+            <p>Please enter the code sent to your email. If you didn't receive it, check your spam folder.</p>
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Security Code</label>
+                    <input asp-for="TwoFactorCode" class="form-control" />
+                    <span asp-validation-for="TwoFactorCode" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label class="form-check-label">Remember this browser</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Verify</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,155 @@
+﻿@page
+@model WebApplication1.Pages.RegisterModel
+@{
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-sm-12 col-md-12 col-lg-6">
+            <h1 class="mb-3">Ace Job Agency Registration</h1>
+
+            <form method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" asp-for="RModel.FirstName">First Name</label>
+                        <input type="text" asp-for="RModel.FirstName" class="form-control" />
+                        <span asp-validation-for="RModel.FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" asp-for="RModel.LastName">Last Name</label>
+                        <input type="text" asp-for="RModel.LastName" class="form-control" />
+                        <span asp-validation-for="RModel.LastName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="RModel.Gender">Gender</label>
+                    <div class="d-flex gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" asp-for="RModel.Gender" value="M" checked>
+                            <label class="form-check-label">Male</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" asp-for="RModel.Gender" value="F">
+                            <label class="form-check-label">Female</label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="RModel.Gender" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="RModel.NRIC">NRIC (Will be Encrypted)</label>
+                    <input type="text" asp-for="RModel.NRIC" class="form-control" placeholder="S1234567A" />
+                    <span asp-validation-for="RModel.NRIC" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="RModel.DateOfBirth">Date of Birth</label>
+                    <input type="date" asp-for="RModel.DateOfBirth" class="form-control" />
+                    <span asp-validation-for="RModel.DateOfBirth" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="RModel.Resume">Resume (.docx or .pdf)</label>
+                    <input type="file" asp-for="RModel.Resume" class="form-control" accept=".pdf,.docx" />
+                    <span asp-validation-for="RModel.Resume" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="RModel.WhoAmI">Who Am I</label>
+                    <textarea asp-for="RModel.WhoAmI" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="RModel.WhoAmI" class="text-danger"></span>
+                </div>
+
+                <hr />
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="RModel.Email">Email Address</label>
+                    <input type="email" asp-for="RModel.Email" class="form-control" />
+                    <span asp-validation-for="RModel.Email" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" asp-for="RModel.Password">Password</label>
+                        <input type="password" asp-for="RModel.Password" class="form-control" id="tb_password" onkeyup="checkPasswordStrength()" />
+                        <span asp-validation-for="RModel.Password" class="text-danger"></span>
+
+                        <div class="mt-2">
+                            <label id="lbl_strength" class="form-label" style="font-size: 12px;"></label>
+                            <div class="progress" style="height: 5px;">
+                                <div id="strength_bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" asp-for="RModel.ConfirmPassword">Confirm Password</label>
+                        <input type="password" asp-for="RModel.ConfirmPassword" class="form-control" />
+                        <span asp-validation-for="RModel.ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <input type="hidden" id="g-recaptcha-response" name="gRecaptchaResponse" />
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.google.com/recaptcha/api.js?render=6Ldpsl0sAAAAAOGoa1rB_0muhBd8d0jOMFqDiqhg"></script>
+<script>
+    grecaptcha.ready(function () {
+        grecaptcha.execute('6Ldpsl0sAAAAAOGoa1rB_0muhBd8d0jOMFqDiqhg', { action: 'register' }).then(function (token) {
+            document.getElementById("g-recaptcha-response").value = token;
+        });
+    });
+
+    // Javascript function to check password strength
+    function checkPasswordStrength() {
+        var password = document.getElementById("tb_password").value;
+        var strength = 0;
+        var feedback = document.getElementById("lbl_strength");
+        var bar = document.getElementById("strength_bar");
+
+        if (password.length >= 12) strength += 1; // Length > 12
+        if (password.match(/[a-z]/)) strength += 1; // Lowercase
+        if (password.match(/[A-Z]/)) strength += 1; // Uppercase
+        if (password.match(/[0-9]/)) strength += 1; // Digit
+        if (password.match(/[^a-zA-Z0-9]/)) strength += 1; // Special Char
+
+        // Update the bar based on score (0 to 5)
+        switch (strength) {
+            case 0:
+                bar.style.width = "0%";
+                bar.className = "progress-bar";
+                feedback.innerHTML = "";
+                break;
+            case 1:
+            case 2:
+                bar.style.width = "30%";
+                bar.className = "progress-bar bg-danger"; // Red
+                feedback.innerHTML = "Weak";
+                feedback.style.color = "red";
+                break;
+            case 3:
+            case 4:
+                bar.style.width = "60%";
+                bar.className = "progress-bar bg-warning"; // Yellow
+                feedback.innerHTML = "Moderate";
+                feedback.style.color = "orange";
+                break;
+            case 5:
+                bar.style.width = "100%";
+                bar.className = "progress-bar bg-success"; // Green
+                feedback.innerHTML = "Excellent";
+                feedback.style.color = "green";
+                break;
+        }
+    }
+</script>

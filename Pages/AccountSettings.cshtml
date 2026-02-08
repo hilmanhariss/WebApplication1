@@ -1,0 +1,76 @@
+﻿@page
+@model WebApplication1.Pages.AccountSettingsModel
+@{
+    ViewData["Title"] = "Account Settings";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Account Settings</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Password Security</h5>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Change Password</h5>
+                    <p class="card-text text-muted">Update your password regularly to keep your account secure.</p>
+
+                    <a asp-page="/ChangePassword" class="btn btn-primary mb-3">Change Password</a>
+
+                    <hr />
+
+                    <h6 class="text-danger">Password Policy Requirements:</h6>
+                    <ul class="text-muted small">
+                        <li>Minimum 12 characters long</li>
+                        <li>At least one lowercase letter (a-z)</li>
+                        <li>At least one uppercase letter (A-Z)</li>
+                        <li>At least one number (0-9)</li>
+                        <li>At least one special character (!@@#$%^&*)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">Two-Factor Authentication (2FA)</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        2FA adds an extra layer of security to your account. When enabled, you will be required to enter a code sent to your email when you login.
+                    </p>
+
+                    <div class="alert @(Model.Is2FAEnabled ? "alert-success" : "alert-danger")">
+                        <strong>Current Status:</strong> @(Model.Is2FAEnabled ? "ENABLED" : "DISABLED")
+                    </div>
+
+                    <form method="post">
+                        @if (Model.Is2FAEnabled)
+                        {
+                            <button type="submit" asp-page-handler="Disable2FA" class="btn btn-danger">Disable 2FA</button>
+                        }
+                        else
+                        {
+                            <button type="submit" asp-page-handler="Enable2FA" class="btn btn-success">Enable 2FA</button>
+                        }
+                    </form>
+
+                    <hr />
+
+                    <h6 class="text-muted">Session Policy</h6>
+                    <p>Limit active sessions for this account to a single device when enabled.</p>
+                    <div class="mb-3">
+                        <form method="post" asp-page-handler="ToggleSingleSession">
+                            <button type="submit" class="btn btn-outline-primary">Toggle Single Session</button>
+                        </form>
+
+                        <a asp-page="/AccountSettings/Sessions" class="btn btn-link ms-3">View Active Sessions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

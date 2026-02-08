@@ -1,0 +1,27 @@
+@page
+@model WebApplication1.Pages.AccountSettings.EnableAuthenticatorModel
+@{
+ ViewData["Title"] = "Enable Authenticator";
+}
+<div class="container mt-5">
+ <h3>Enable Authenticator App</h3>
+ <p>Scan the QR code below with your authenticator app (Google Authenticator, Authy), then enter the verification code to confirm.</p>
+
+ @if (!string.IsNullOrEmpty(Model.SharedKey))
+ {
+ <div>
+ <img src="@Model.QrCodeImageUrl" alt="QR Code" />
+ <p><strong>Key:</strong> @Model.SharedKey</p>
+ </div>
+ }
+
+ <form method="post">
+ <div class="mb-3">
+ <label class="form-label">Verification Code</label>
+ <input asp-for="Code" class="form-control" />
+ <span asp-validation-for="Code" class="text-danger"></span>
+ </div>
+ <button type="submit" class="btn btn-primary">Confirm</button>
+ <a asp-page="/AccountSettings" class="btn btn-secondary ms-2">Cancel</a>
+ </form>
+</div>

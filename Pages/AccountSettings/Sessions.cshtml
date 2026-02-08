@@ -1,0 +1,43 @@
+@page
+@model WebApplication1.Pages.AccountSettings.SessionsModel
+@{
+ ViewData["Title"] = "Active Sessions";
+}
+<div class="container mt-5">
+ <h3>Active Sessions</h3>
+ <p>Below are the sessions for your account. You can revoke any session to sign it out.</p>
+ <table class="table">
+ <thead>
+ <tr>
+ <th>IP Address</th>
+ <th>User Agent</th>
+ <th>Created</th>
+ <th>Last Seen</th>
+ <th>Revoked</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var s in Model.Sessions)
+ {
+ <tr>
+ <td>@s.IpAddress</td>
+ <td>@s.UserAgent</td>
+ <td>@s.CreatedAt</td>
+ <td>@s.LastSeenAt</td>
+ <td>@(s.IsRevoked ? "Yes" : "No")</td>
+ <td>
+ @if (!s.IsRevoked)
+ {
+ <form method="post" asp-page-handler="Revoke">
+ <input type="hidden" name="id" value="@s.Id" />
+ <button type="submit" class="btn btn-sm btn-danger">Revoke</button>
+ </form>
+ }
+ </td>
+ </tr>
+ }
+ </tbody>
+ </table>
+ <a asp-page="/AccountSettings" class="btn btn-secondary">Back</a>
+</div>

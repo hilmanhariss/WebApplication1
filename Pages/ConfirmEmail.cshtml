@@ -1,0 +1,15 @@
+@page
+@model WebApplication1.Pages.ConfirmEmailModel
+@{
+ ViewData["Title"] = "Confirm Email";
+}
+<div class="container mt-5">
+ <h3>Email Confirmation</h3>
+
+ @if (!string.IsNullOrEmpty(Model.Message))
+ {
+ <div class="alert @(Model.IsSuccess ? "alert-success" : "alert-danger")">@Model.Message</div>
+ }
+
+ <a asp-page="/Login" class="btn btn-primary">Back to Login</a>
+</div>
